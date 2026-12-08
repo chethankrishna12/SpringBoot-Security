@@ -10,4 +10,10 @@ public class TestController {
 	public String welcome() {
 		return "welcome to spring security";
 	}
+	
+	@GetMapping("/insert")
+	public String isert() {
+		return "insert the data";
+	}
 }
+

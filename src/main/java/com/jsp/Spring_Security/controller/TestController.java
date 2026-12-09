@@ -1,5 +1,6 @@
 package com.jsp.Spring_Security.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -12,6 +13,7 @@ import com.jsp.Spring_Security.service.UserService;
 @RestController
 public class TestController {
 	
+	@Autowired
 	UserService service;
 
 	@GetMapping("/wel")

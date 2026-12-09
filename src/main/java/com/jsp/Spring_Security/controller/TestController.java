@@ -28,5 +28,15 @@ public class TestController {
 	public UserInfo save(@RequestBody UserInfo u) {
 		return service.save(u);
 	}
+	
+	@GetMapping("/view")
+	public String view() {
+		return "Any One Can View";
+	}
+	
+	@GetMapping("/modify")
+	public String modify() {
+		return "Only Authrozied Person Can ";
+	}
 }
 

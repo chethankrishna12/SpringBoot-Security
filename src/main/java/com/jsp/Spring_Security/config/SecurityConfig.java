@@ -16,7 +16,8 @@ public class SecurityConfig {
 	
 	@Bean
 	public SecurityFilterChain chain(HttpSecurity http) {
-		http.authorizeHttpRequests(auth->auth.requestMatchers("/wel").permitAll().anyRequest().authenticated());
+		http.csrf(csrf->csrf.disable());
+		http.authorizeHttpRequests(auth->auth.requestMatchers("/wel","/save").permitAll().anyRequest().authenticated());
 		http.httpBasic(Customizer.withDefaults());
 		return http.build();
 	}

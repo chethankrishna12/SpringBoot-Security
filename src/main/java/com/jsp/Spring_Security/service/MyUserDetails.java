@@ -22,7 +22,6 @@ public class MyUserDetails implements UserDetailsService {
 				.password(u.getPassword())
 				.roles(u.getRole())
 				.build();
-				
 	}
 
 }

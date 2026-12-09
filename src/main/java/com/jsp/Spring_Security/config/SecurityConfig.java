@@ -17,7 +17,10 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain chain(HttpSecurity http) {
 		http.csrf(csrf->csrf.disable());
-		http.authorizeHttpRequests(auth->auth.requestMatchers("/wel","/save").permitAll().anyRequest().authenticated());
+		http.authorizeHttpRequests(auth->auth.requestMatchers("/wel","/save").permitAll()
+		.requestMatchers("/view").hasAnyRole("ADMIN","USER")
+		.requestMatchers("/modify").hasRole("ADMIN")
+		.anyRequest().authenticated());
 		http.httpBasic(Customizer.withDefaults());
 		return http.build();
 	}
